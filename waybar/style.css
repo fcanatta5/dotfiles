@@ -1,0 +1,227 @@
+/* Waybar — tema animado Catppuccin/Mocha para Hyprland */
+
+@define-color bg rgba(17, 17, 27, 0.72);
+@define-color bg-strong rgba(17, 17, 27, 0.90);
+@define-color surface rgba(30, 30, 46, 0.72);
+@define-color overlay rgba(49, 50, 68, 0.72);
+@define-color text #cdd6f4;
+@define-color subtext #a6adc8;
+@define-color blue #89b4fa;
+@define-color lavender #b4befe;
+@define-color mauve #cba6f7;
+@define-color green #a6e3a1;
+@define-color yellow #f9e2af;
+@define-color peach #fab387;
+@define-color red #f38ba8;
+@define-color border rgba(203, 166, 247, 0.42);
+
+* {
+  border: none;
+  border-radius: 0;
+  font-family: "JetBrainsMono Nerd Font", "Noto Sans", "Noto Color Emoji", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  min-height: 0;
+}
+
+@keyframes barEntrance {
+  0% { opacity: 0; margin-top: -16px; }
+  100% { opacity: 1; margin-top: 0; }
+}
+
+@keyframes softGlow {
+  0% { box-shadow: 0 0 0 rgba(203, 166, 247, 0.0); }
+  50% { box-shadow: 0 0 18px rgba(203, 166, 247, 0.38); }
+  100% { box-shadow: 0 0 0 rgba(203, 166, 247, 0.0); }
+}
+
+@keyframes urgentPulse {
+  0% { opacity: 0.78; }
+  50% { opacity: 1.0; }
+  100% { opacity: 0.78; }
+}
+
+@keyframes activeSlide {
+  0% { padding-left: 8px; padding-right: 8px; }
+  50% { padding-left: 16px; padding-right: 16px; }
+  100% { padding-left: 14px; padding-right: 14px; }
+}
+
+window#waybar {
+  background: transparent;
+  color: @text;
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+  background: @bg;
+  border: 1px solid @border;
+  border-radius: 20px;
+  padding: 4px 7px;
+  margin: 0 4px;
+  animation-name: barEntrance;
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#workspaces {
+  padding: 0 2px;
+}
+
+#workspaces button {
+  color: @subtext;
+  background: transparent;
+  border-radius: 16px;
+  padding: 3px 8px;
+  margin: 0 2px;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#workspaces button:hover {
+  color: @text;
+  background: rgba(137, 180, 250, 0.18);
+}
+
+#workspaces button.active {
+  color: #11111b;
+  background: linear-gradient(135deg, @blue, @mauve);
+  animation-name: activeSlide, softGlow;
+  animation-duration: 360ms, 2400ms;
+  animation-iteration-count: 1, infinite;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1), ease-in-out;
+  padding-left: 14px;
+  padding-right: 14px;
+}
+
+#workspaces button.urgent {
+  color: #11111b;
+  background: @red;
+  animation-name: urgentPulse;
+  animation-duration: 850ms;
+  animation-iteration-count: infinite;
+}
+
+#window {
+  color: @subtext;
+  padding: 0 12px 0 8px;
+}
+
+#clock,
+#custom-clock {
+  color: @text;
+  background: linear-gradient(135deg, rgba(137, 180, 250, 0.18), rgba(203, 166, 247, 0.18));
+  border: 1px solid rgba(203, 166, 247, 0.30);
+  border-radius: 18px;
+  padding: 6px 16px;
+  margin: 0 1px;
+  animation-name: softGlow;
+  animation-duration: 5000ms;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+
+#custom-system,
+#pulseaudio,
+#network,
+#battery,
+#custom-clipboard,
+#tray,
+#custom-power {
+  background: @surface;
+  color: @text;
+  border-radius: 16px;
+  padding: 6px 10px;
+  margin: 0 3px;
+  transition: all 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#custom-system {
+  color: @green;
+  border: 1px solid rgba(166, 227, 161, 0.22);
+  animation-name: softGlow;
+  animation-duration: 3800ms;
+  animation-iteration-count: infinite;
+}
+
+#custom-system.warning {
+  color: @yellow;
+  border-color: rgba(249, 226, 175, 0.45);
+}
+
+#custom-system.critical {
+  color: @red;
+  border-color: rgba(243, 139, 168, 0.55);
+  animation-name: urgentPulse;
+  animation-duration: 700ms;
+  animation-iteration-count: infinite;
+}
+
+#custom-clipboard {
+  color: @lavender;
+}
+
+#custom-clipboard.empty {
+  color: @subtext;
+}
+
+#custom-clipboard.missing {
+  color: @red;
+}
+
+#pulseaudio {
+  color: @blue;
+}
+
+#network {
+  color: @mauve;
+}
+
+#battery {
+  color: @green;
+}
+
+#battery.warning {
+  color: @yellow;
+  animation-name: urgentPulse;
+  animation-duration: 1300ms;
+  animation-iteration-count: infinite;
+}
+
+#battery.critical {
+  color: @red;
+  animation-name: urgentPulse;
+  animation-duration: 700ms;
+  animation-iteration-count: infinite;
+}
+
+#custom-power {
+  color: @red;
+  padding-left: 12px;
+  padding-right: 12px;
+}
+
+#custom-system:hover,
+#pulseaudio:hover,
+#network:hover,
+#battery:hover,
+#custom-clipboard:hover,
+#custom-power:hover,
+#clock:hover,
+#custom-clock:hover {
+  background: @overlay;
+  margin-top: -1px;
+}
+
+tooltip {
+  background: @bg-strong;
+  color: @text;
+  border: 1px solid @border;
+  border-radius: 18px;
+  padding: 12px;
+}
+
+tooltip label {
+  color: @text;
+  padding: 8px;
+}
